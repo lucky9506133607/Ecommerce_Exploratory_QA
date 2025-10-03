@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Exploratory QA Tool</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="js/auth.js"></script>
+  <script defer src="js/%20home.js"></script>
+</head>
+<body>
+
+  <!-- Shared header -->
+  <header class="header" data-testid="app-header">
+    <div class="brand"><a href="#">Exploratory QA Tool</a></div>
+    <nav class="nav">
+      <a href="#" data-testid="menu-sessions">Sessions</a>
+      <a href="#" data-testid="menu-bugs">Bugs</a>
+      <a href="#" data-testid="menu-reports">Reports</a>
+      <a href="#" data-testid="menu-settings">Settings</a>
+    </nav>
+    <div class="user"><button class="btn-link" onclick="document.getElementById('show-login2').click()">Login</button></div>
+  </header>
+
+  <div class="container">
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+      <h2>Login</h2>
+      <input type="email" id="login-email" placeholder="Email" />
+      <input type="password" id="login-password" placeholder="Password" />
+      <button id="login-btn" class="btn">Sign In</button>
+      <p><a href="#" class="link" id="show-forgot">Forgot password?</a></p>
+      <p><a href="#" class="link" id="show-register">Create account</a></p>
+    </div>
+
+    <!-- Register Page -->
+    <div id="register-page" class="page hidden">
+      <h2>Create Account</h2>
+      <input type="text" id="reg-first" placeholder="First name" />
+      <input type="text" id="reg-last" placeholder="Last name" />
+      <input type="email" id="reg-email" placeholder="Email" />
+      <input type="password" id="reg-password" placeholder="Password" />
+      <button id="register-btn" class="btn">Create Account</button>
+      <p><a href="#" class="link" id="show-login1">Already have an account? Log in</a></p>
+    </div>
+
+    <!-- Forgot Password -->
+    <div id="forgot-page" class="page hidden">
+      <h2>Reset Password</h2>
+      <input type="email" id="forgot-email" placeholder="Enter your email" />
+      <div class="row">
+        <button id="forgot-btn" class="btn">Submit</button>
+        <button id="show-login2" class="btn-ghost">Cancel</button>
+      </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home-page" class="page hidden">
+      <h2>Enter URL</h2>
+      <form class="home-form" onsubmit="return false;">
+        <input type="url" id="url-input" placeholder="https://www.demoblaze.com" required />
+        <button id="submit-url" class="btn" type="submit">Submit</button>
+      </form>
+      <div id="home-status" class="home-status hidden">
+        <div class="spinner" aria-hidden="true"></div>
+        <span>Running tests… this can take a minute.</span>
+      </div>
+      <pre id="test-output"></pre>
+    </div>
+
+  </div>
+
+  <!-- Shared footer -->
+  <footer class="footer" data-testid="app-footer">
+    © <span id="year"></span> Exploratory QA Tool
+  </footer>
+
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
