@@ -1,3 +1,4 @@
+const path = require("path");
 const express = require("express");
 const bodyParser = require("body-parser");
 const { exec } = require("child_process");
@@ -42,4 +43,9 @@ app.post("/run-tests", (req,res)=>{
   });
 });
 
-app.listen(3000, ()=> console.log("Backend running on http://localhost:3000"));
+// Serve the frontend folder (✅ this line makes CSS/JS available)
+
+app.use(express.static(path.join(__dirname, "../frontend")));
+
+// Start server
+app.listen(3000, () => console.log("✅ Backend running on http://localhost:3000"));
