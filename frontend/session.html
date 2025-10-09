@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Sessions • Exploratory QA Tool</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="js/sessions.js"></script>
+</head>
+<body>
+  <!-- Shared header -->
+  <header class="header" data-testid="app-header">
+    <div class="brand"><a href="/home.html" style="text-decoration:none; color:#fff;">Exploratory QA Tool</a></div>
+    <nav class="nav">
+      <a href="/session" class="active" data-testid="menu-sessions">Sessions</a>
+      <a href="#" data-testid="menu-bugs">Bugs</a>
+      <a href="#" data-testid="menu-reports">Reports</a>
+      <a href="#" data-testid="menu-settings">Settings</a>
+    </nav>
+    <div class="user"><button class="btn-link" onclick="location.href='index.html'">Logout</button></div>
+  </header>
+
+  <div class="container">
+    <div class="sessions-grid">
+      <!-- Left sidebar -->
+      <aside class="sessions-left">
+        <section>
+          <h3>UI</h3>
+          <ul data-testid="session-checklist-ui">
+            <li>Homepage</li>
+            <li>Product Page</li>
+            <li>Cart & Checkout</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>Functionality</h3>
+          <ul data-testid="session-checklist-func">
+            <li>Forms</li>
+            <li>Navigation</li>
+            <li>User Login</li>
+          </ul>
+        </section>
+
+        <section>
+          <h3>SEO</h3>
+          <ul data-testid="session-checklist-seo">
+            <li>Page Titles</li>
+            <li>Meta Descriptions</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- Right content -->
+      <section class="sessions-right">
+        <div class="card">
+          <h2 style="margin:0 0 10px;">Bug Founds</h2>
+          <div class="radio-group">
+            <label class="radio">
+              <input type="radio" name="bugFound" id="bug-found-no" data-testid="bug-found-no" value="no" />
+              <span>No</span>
+            </label>
+            <label class="radio">
+              <input type="radio" name="bugFound" id="bug-found-yes" data-testid="bug-found-yes" value="yes" />
+              <span>Yes</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card" id="sessions-empty" style="display:none;">
+          <p class="muted">No sessions yet. Start a new one to begin testing.</p>
+        </div>
+
+        <!-- Optional summary placeholder (autofilled if results present) -->
+        <div class="card" id="sessions-summary" style="display:none;">
+          <h3 style="margin-top:0;">Last Run Summary</h3>
+          <div class="grid-2">
+            <div class="metric">
+              <div class="metric-label">Total Tests</div>
+              <div class="metric-value" id="sum-tests">0</div>
+            </div>
+            <div class="metric">
+              <div class="metric-label">Total Bugs</div>
+              <div class="metric-value" id="sum-bugs">0</div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </div>
+
+  <!-- Shared footer -->
+  <footer class="footer" data-testid="app-footer">
+    © <span id="year"></span> Exploratory QA Tool
+  </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>

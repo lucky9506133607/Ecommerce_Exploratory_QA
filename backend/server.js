@@ -47,5 +47,13 @@ app.post("/run-tests", (req,res)=>{
 
 app.use(express.static(path.join(__dirname, "../frontend")));
 
+// Serve results JSON (optional but recommended)
+app.use("/results", express.static(path.join(__dirname, "../results")));
+
+// Sessions page route: http://localhost:3000/session
+app.get("/session", (req, res) => {
+  res.sendFile(path.join(__dirname, "../frontend/session.html"));
+});
+
 // Start server
 app.listen(3000, () => console.log("✅ Backend running on http://localhost:3000"));

@@ -25,3 +25,6 @@ statusEl.classList.remove("hidden");
 
 // in both catch and finally blocks, hide it:
 statusEl.classList.add("hidden");
+
+// after data is received successfully:
+localStorage.setItem("qa_has_session", "1");

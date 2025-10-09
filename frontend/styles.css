@@ -107,3 +107,27 @@ input::placeholder{ color:#788093; }
   .nav{ display:none; }
   .page{ margin-top:20px; padding:18px; }
 }
+
+/* Sessions layout */
+.sessions-grid{
+  display:grid; grid-template-columns:260px 1fr; gap:16px;
+}
+.sessions-left{
+  background:#151922; border:1px solid var(--border); border-radius:14px; padding:16px;
+}
+.sessions-left h3{ margin:8px 0; }
+.sessions-left ul{ margin:8px 0 16px 18px; color:#d1d5db; }
+
+.sessions-right .card{ margin-bottom:16px; }
+.card{
+  background:#151922; border:1px solid var(--border); border-radius:14px; padding:16px;
+}
+.grid-2{ display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.metric{ background:#0f1420; border:1px solid #2a2f3a; border-radius:10px; padding:12px; }
+.metric-label{ color:#9aa0a6; font-size:12px; }
+.metric-value{ font-size:16px; }
+
+/* Radios styled inline */
+.radio-group{ display:flex; gap:16px; margin-top:8px; }
+.radio{ display:flex; align-items:center; gap:8px; cursor:pointer; user-select:none; }
+.radio input[type="radio"]{ width:16px; height:16px; accent-color:#111; }
