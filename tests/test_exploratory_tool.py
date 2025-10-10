@@ -4,9 +4,6 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
 from selenium.webdriver.support.ui import WebDriverWait
 
-print("file called")
-
-
 # @pytest.fixture(scope="session")
 # def driver():
 #     options = Options()
