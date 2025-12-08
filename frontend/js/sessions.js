@@ -12,7 +12,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (r.ok) {
       const j = await r.json();
       const total = j?.metrics?.total_tests || (j?.tests?.length || 0);
-      const bugs = j?.metrics?.total_bugs || 0;
+        const bugs = j?.summary?.failed || 0;
+      alert(bugs)
       if (total > 0) {
         hasSession = true;
         summaryBox.style.display = "block";
